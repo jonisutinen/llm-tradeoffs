@@ -60,7 +60,7 @@ Not included: retries, rate limits, slow outliers, taxes, negotiated discounts, 
 
 ## A real workload
 
-*Reading receipts* comes from an unpublished benchmark behind a receipt vault I run. Token counts are derived from its synthetic images (28 x 28 pixel patches, the published rule), its prompt and its correct answers. No personal data. Its accuracy is still a placeholder, because the benchmark has not had a paid run yet.
+*Reading receipts* comes from an unpublished benchmark of mine. Token counts are derived from its synthetic images (28 x 28 pixel patches, the published rule), its prompt and its correct answers. No personal data. Its accuracy is still a placeholder, because the benchmark has not had a paid run yet.
 
 At 2,000 receipts a month the tool's answer is unglamorous: caching saves about two dollars, and anything cleverer costs more to look after than it saves.
 
