@@ -82,7 +82,7 @@ npm run prices:check  # compare prices with the vendors' pages
 
 Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1, served from the page itself. Not affiliated with Anthropic, OpenAI or Google.
 
-Publishing: [docs/JULKAISU.md](docs/JULKAISU.md) (in Finnish). Colours and interaction: [docs/DESIGN.md](docs/DESIGN.md).
+Colours and interaction: [docs/DESIGN.md](docs/DESIGN.md).
 
 ## How this was built
 
