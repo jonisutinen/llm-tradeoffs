@@ -20,7 +20,7 @@ export const Control = memo(function Control({ id, value, onChange, badge }: { i
         className="control-value" type="text" inputMode="text" autoComplete="off" spellCheck={false}
         aria-label={`${field.label}, exact value`} aria-invalid={bad || undefined} aria-describedby={bad ? `${id}-bad` : undefined}
         value={draft ?? show(field, value)}
-        onFocus={(e) => { setDraft(show(field, value)); const el = e.currentTarget; requestAnimationFrame(() => el.select()) }}
+        onFocus={(e) => { setDraft(show(field, value)); const el = e.currentTarget; requestAnimationFrame(() => { if (document.activeElement === el) el.select() }) }}
         onChange={(e) => { setDraft(e.target.value); setBad(false) }}
         onBlur={() => { if (draft !== null && parseInput(field, draft) === null) { setDraft(null); setBad(false) } else commit() }}
         onKeyDown={(e) => { if (e.key === 'Enter') { commit() } if (e.key === 'Escape') { setDraft(null); setBad(false) } }}
