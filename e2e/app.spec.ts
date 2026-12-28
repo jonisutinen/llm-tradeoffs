@@ -143,10 +143,22 @@ for (const scheme of ['light', 'dark'] as const) test(`accessible in ${scheme}`,
   expect((await new AxeBuilder({ page }).include('dialog').analyze()).violations.map((v) => v.id)).toEqual([])
 })
 
+test('a value field does not take focus back after it has been left', async ({ page }) => {
+  // Focus and leave within one frame: the delayed select() must not pull focus back.
+  const stayed = await page.evaluate(async () => {
+    const field = document.querySelector<HTMLInputElement>('input.control-value')!, next = document.querySelector<HTMLInputElement>('input[type=range]')!
+    field.focus(); next.focus()
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+    return document.activeElement === next
+  })
+  expect(stayed).toBe(true)
+})
+
 test('no sideways scrolling at 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   for (const id of ['manual', 'contracts', 'code']) {
     await page.locator('.top select').selectOption(id)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    // The charts take a frame to follow the new viewport width, so poll.
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   }
 })
