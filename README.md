@@ -76,6 +76,7 @@ Scenarios are stored after the `#` in the address, which browsers do not send to
 ```bash
 npm ci
 npm run dev
+npx playwright install chromium webkit   # once, for the browser tests
 npm run verify        # types, unit and property tests, build, browser tests
 npm run prices:check  # compare prices with the vendors' pages
 ```
